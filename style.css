@@ -1,12 +1,10 @@
 :root {
-  --bg-main: #F8FAFC;
-  --bg-card: #FFFFFF;
-  --bg-dark: #0A192F;
-  --text-main: #0F172A;
-  --text-muted: #475569;
-  --text-light: #F1F5F9;
-  --accent-sailing: #0284C7;
-  --accent-chem: #0D9488;
+  --bg-main: rgb(248, 250, 252);
+  --bg-bright: #DEDE54;
+  --bg-dark: rgb(10, 25, 47);
+  --text-main: #0A192F;
+  --text-bright: #DEDE54;
+  --text-light: #F8FAFC;
 }
 
 * {
@@ -18,15 +16,86 @@
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background-color: var(--bg-main);
-  color: var(--text-main);
+  color: var(--text-light);
   line-height: 1.6;
 }
+
+/* --- TOP NAVIGATION BAR (Applies to ALL pages) --- */
+.navbar {
+  background: rgba(10, 25, 47, 0.85); /* Use rgba instead of opacity so text stays 100% crisp */
+  backdrop-filter: blur(10px);
+  color: var(--text-light);
+  padding: 1.5rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  height: 84px;
+}
+
+/* Glass overlay override ONLY for index.html */
+.home-nav {
+  position: fixed;
+}
+
+
+.nav-brand {
+  font-size: 1.5rem;
+  margin-bottom: 0.25rem;
+  letter-spacing: 0.3px;
+  font-weight:700;
+  color: var(--text-light);
+  text-decoration: none;
+  margin-left: 0 !important;
+}
+
+.nav-links a {
+  position: relative;
+  color: var(--text-light);
+  text-decoration: none;
+  margin-left: 1.5rem;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding-bottom: 12px;
+  transition: color 0.2s ease;
+}
+
+/* Hovering ANY link turns the text lime */
+.nav-links a:hover {
+  color: var(--text-bright);
+  text-decoration: none;
+}
+
+/* Off-white dot ONLY under the active page */
+.nav-links a.active::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--text-light);
+  transition: background-color 0.2s ease;
+}
+
+/* Hovering the active page link turns its dot lime too */
+.nav-links a.active:hover::after {
+  background-color: var(--text-bright);
+}
+
 
 /* --- SPLIT-SCREEN HOMEPAGE --- */
 .split-container {
   display: flex;
   height: 100vh;
   width: 100%;
+  position: relative;
 }
 
 .split-panel {
@@ -34,10 +103,10 @@ body {
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-end; /* Keeps text below the center profile card */
   align-items: center;
   text-align: center;
-  padding: 2rem;
+  padding: 2rem 2rem 5.5rem 2rem;
   color: var(--text-light);
   text-decoration: none;
   background-size: cover;
@@ -46,92 +115,168 @@ body {
   overflow: hidden;
 }
 
-/* Dark tint over photos so white text pops */
 .split-panel::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(10, 25, 47, 0.58);
+  background: rgba(10, 25, 47, 0.50);
   transition: background 0.3s ease;
   z-index: 1;
 }
 
 .split-panel:hover {
-  flex: 1.15;
+  flex: 1.12;
 }
 
 .split-panel:hover::before {
-  background: rgba(10, 25, 47, 0.4);
+  background: rgba(10, 25, 47, 0.20);
 }
 
 .split-content {
   position: relative;
   z-index: 2;
-  max-width: 420px;
+  max-width: 380px;
 }
 
-.split-content h1 {
-  font-size: 2.2rem;
-  margin-bottom: 0.75rem;
+.split-content h2 {
+  font-size: 1.85rem;
+  margin-bottom: 0.5rem;
 }
 
 .split-content p {
-  font-size: 1.05rem;
-  margin-bottom: 1.5rem;
-  color: #E2E8F0;
+  font-size: 0.98rem;
+  margin-bottom: 1.25rem;
+  color: var(--text-light);
 }
 
 .btn {
   display: inline-block;
-  padding: 0.75rem 1.5rem;
+  padding: 0.7rem 1.4rem;
   border-radius: 6px;
   font-weight: 600;
-  color: #FFFFFF;
+  color: var(--text-light);
   text-decoration: none;
 }
 
-.btn-sailing { background-color: var(--accent-sailing); }
-.btn-chem { background-color: var(--accent-chem); }
+/* --- CENTER FLOATING PROFILE CARD --- */
+.center-profile-card {
+  position: fixed;
+  top: 44%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 50;
+  background: rgba(10, 25, 47, 0.85);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 1.5rem 2rem;
+  text-align: center;
+  color: var(--text-light);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  pointer-events: none; /* Lets clicks pass through to the sailing/chem panels if needed */
+  width: max-content;
+  max-width: 90vw;
+}
 
-/* --- SUBPAGES (NAV + LAYOUT) --- */
-nav {
+.center-avatar {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #FFFFFF;
+  margin-bottom: 0.75rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.center-profile-card h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  letter-spacing: 0.3px;
+}
+
+.center-profile-card p {
+  font-size: 0.9rem;
+  color: var(--text-light);
+}
+
+/* Full-screen background for Athletics page */
+body.athletics-bg {
   background-color: var(--bg-dark);
-  color: var(--text-light);
-  padding: 1rem 2rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  background-image: linear-gradient(rgba(10, 25, 47, 0.72), rgba(10, 25, 47, 0.72)), url('images/sailing/F6CDC185-72E4-424B-A585-3619C761A4B9.JPG');
+  background-size: cover;
+  background-position: center 75%;
+  background-attachment: fixed;
+  min-height: 100vh;
 }
 
-nav a {
-  color: var(--text-light);
-  text-decoration: none;
-  margin-left: 1.5rem;
-  font-weight: 500;
-}
-
-nav a:hover {
-  text-decoration: underline;
+/* Full-screen background for Athletics page */
+body.academics-bg {
+  background-color: var(--bg-dark);
+  background-image: linear-gradient(rgba(10, 25, 47, 0.72), rgba(10, 25, 47, 0.72)), url('images/academics/news-ap-chem-ruiz-pouring.jpg');
+  background-size: cover;
+  background-position: center 75%;
+  background-attachment: fixed;
+  min-height: 100vh;
 }
 
 .container {
-  max-width: 900px;
+  max-width: 960px;
   margin: 3rem auto;
-  padding: 0 1.5rem;
+  padding: 3rem 2rem 28vh 2rem;
 }
 
 .page-header {
   margin-bottom: 2.5rem;
-  border-bottom: 2px solid #E2E8F0;
+  border-bottom: 2px solid var(--bg-light);
   padding-bottom: 1rem;
 }
 
+/* --- ALTERNATING MEDIA CARDS --- */
+/* Update your existing .card rule to include smooth transitions and subtle resting dim */
 .card {
   background: var(--bg-card);
-  border-radius: 8px;
-  padding: 1.75rem;
-  margin-bottom: 1.5rem;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  border-radius: 16px;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  
+  /* Resting state before card hits the center of the screen */
+  filter: brightness(0.75);
+  transform: scale(0.97);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.4s ease,
+              box-shadow 0.4s ease;
+}
+
+/* Highlighted state when the card rolls into the center of the viewport */
+.card.active-card {
+  filter: brightness(1);
+  transform: scale(1.03);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+  z-index: 10;
+}
+
+
+.card-text {
+  flex: 1.35;
+  padding: 1.75rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.card-img {
+  width: 42%;                /* How wide the photo is inside the card */
+  aspect-ratio: 4 / 3;       /* Forces every photo to the exact same size ratio */
+  max-height: 260px;         /* Keeps tall cards from stretching the image */
+  object-fit: cover;         /* Crops excess cleanly without squishing */
+  margin: 1.5rem;              /* Gap between photo and card border */
+  border-radius: 16px;       /* Matches your card's rounded corners */
+  align-self: center;        /* Centers the photo vertically if text is taller */
+  display: block;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
 }
 
 .card h2 {
@@ -148,12 +293,151 @@ nav a:hover {
 }
 
 .card li {
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.45rem;
 }
 
-/* Mobile responsiveness */
+/* ATHLETICS: Starts with Photo on RIGHT (odd), flips to LEFT (even) */
+.sailing-theme .card:nth-of-type(even) {
+  flex-direction: row-reverse;
+}
+
+/* ACADEMICS: Starts with Photo on LEFT (odd), flips to RIGHT (even) */
+.chem-theme .card:nth-of-type(odd) {
+  flex-direction: row-reverse;
+}
+
+/* Mobile: Stack image cleanly on top of text for all cards */
 @media (max-width: 768px) {
+  .card,
+  .sailing-theme .card:nth-of-type(even),
+  .chem-theme .card:nth-of-type(odd) {
+    flex-direction: column-reverse;
+  }
+
+  .card-img {
+    min-height: 200px;
+  }
+}
+
+/* --- LINKTREE-STYLE HUB (links.html) --- */
+.links-page {
+  min-height: 100vh;
+  background-color: var(--bg-dark);
+  background-image: linear-gradient(150deg, var(--bg-dark) , #DEDE54 );
+  color: var(--text-light);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2.5rem 1.25rem;
+}
+
+.links-wrapper {
+  width: 100%;
+  max-width: 440px;
+  text-align: center;
+}
+
+.avatar {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--accent-sailing);
+  margin-bottom: 1rem;
+}
+
+.links-wrapper h1 {
+  font-size: 1.65rem;
+  margin-bottom: 0.35rem;
+}
+
+.links-bio {
+  color: var(--text-light);
+  font-size: 0.95rem;
+  margin-bottom: 2rem;
+}
+
+.link-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.link-btn {
+  display: block;
+  width: 100%;
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--text-light);
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.link-btn:hover {
+  transform: translateY(-2px);
+  background-color: rgba(255, 255, 255, 0.16);
+  border-color: var(--accent-sailing);
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0.85rem 1rem;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .nav-links a {
+    margin: 0 0.6rem;
+    font-size: 0.85rem;
+  }
+
   .split-container {
     flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+    padding-top: 5.5rem;
   }
+
+  .split-panel {
+    min-height: 45vh;
+    justify-content: center;
+    padding: 2rem 1.5rem;
+  }
+
+  .center-profile-card {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    margin: 1.5rem auto;
+    order: -1;
+  }
+}
+
+/* --- CUSTOM LIME BROWSER SCROLLBAR --- */
+
+/* For Chrome, Edge, and Safari */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+  margin-top: 84px; 
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--bg-bright);
+  border-radius: 999px;
+  border: 2px solid var(--bg-dark);
+}
+
+/* For Firefox */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--bg-bright) var(--bg-dark);
 }
