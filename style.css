@@ -182,7 +182,7 @@ body {
   height: 150px;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid #FFFFFF;
+  border: 3px solid var(--text-light);
   margin-bottom: 0.75rem;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
@@ -323,7 +323,7 @@ body.academics-bg {
 .links-page {
   min-height: 100vh;
   background-color: var(--bg-dark);
-  background-image: linear-gradient(150deg, var(--bg-dark) , #DEDE54 );
+  background: linear-gradient(135deg, var(--bg-bright) -35%, var(--bg-dark));
   color: var(--text-light);
   display: flex;
   justify-content: center;
@@ -338,11 +338,11 @@ body.academics-bg {
 }
 
 .avatar {
-  width: 104px;
-  height: 104px;
+  width: 150px;
+  height: 150px;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid var(--accent-sailing);
+  border: 3px solid var(--text-light);
   margin-bottom: 1rem;
 }
 
@@ -354,7 +354,39 @@ body.academics-bg {
 .links-bio {
   color: var(--text-light);
   font-size: 0.95rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1.25rem;        /* Slightly tighter so icons sit closely under your bio */
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 1.1rem;
+  margin-bottom: 1.75rem;
+}
+
+.social-icons a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--text-light);
+  transition: transform 0.2s ease, color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.social-icons a svg {
+  width: 20px;
+  height: 20px;
+}
+
+.social-icons a:hover {
+  transform: translateY(-3px);
+  color: var(--text-light);     /* Turns lime on hover to match your navbar */
+  border-color: var(--text-light);
+  background-color: rgba(255, 255, 255, 0.14);
 }
 
 .link-stack {
