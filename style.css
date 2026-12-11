@@ -15,7 +15,7 @@
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background-color: var(--bg-main);
+  background-color: var(--bg-dark);
   color: var(--text-light);
   line-height: 1.6;
 }
@@ -51,6 +51,17 @@ body {
   color: var(--text-light);
   text-decoration: none;
   margin-left: 0 !important;
+}
+
+/* Desktop: Aligns .nav-links cleanly on the right side of the 70px navbar */
+.nav-links {
+  position: fixed;
+  top: 0;
+  right: 2rem;
+  height: 70px;                  /* Matches your .navbar height */
+  display: flex;
+  align-items: center;
+  z-index: 101;                  /* Sits directly on top of .navbar (z-index: 100) */
 }
 
 .nav-links a {
@@ -306,19 +317,6 @@ body.academics-bg {
   flex-direction: row-reverse;
 }
 
-/* Mobile: Stack image cleanly on top of text for all cards */
-@media (max-width: 768px) {
-  .card,
-  .sailing-theme .card:nth-of-type(even),
-  .chem-theme .card:nth-of-type(odd) {
-    flex-direction: column-reverse;
-  }
-
-  .card-img {
-    min-height: 200px;
-  }
-}
-
 /* --- LINKTREE-STYLE HUB (links.html) --- */
 .links-page {
   min-height: 100vh;
@@ -414,39 +412,132 @@ body.academics-bg {
   border-color: var(--accent-sailing);
 }
 
+/* Hide hamburger button on desktop */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text-light);
+  font-size: 1.75rem;
+  cursor: pointer;
+}
+
+/* Ensure social SVGs stay locked inside their circles on all devices */
+.social-icons a svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
 /* --- MOBILE RESPONSIVENESS --- */
-@media (max-width: 768px) {
+@media (max-width: 900px) {
+    .card,
+  .sailing-theme .card:nth-of-type(even),
+  .chem-theme .card:nth-of-type(odd) {
+    flex-direction: column-reverse;
+  }
+
+  .card-img {
+    min-height: 200px;
+  }
+
   .navbar {
-    padding: 0.85rem 1rem;
+    flex-direction: row;
+    background: rgba(10, 25, 47, 0.85); /* Use rgba instead of opacity so text stays 100% crisp */
+    color: var(--text-light);
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    height: 84px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: fixed;
+    top: 84px;
+    left: 0;
+    width: 100%;
+    height:auto;
+    right: auto;
+    background: rgba(10, 25, 47, 0.85);
+    backdrop-filter: blur(10px);
     flex-direction: column;
-    gap: 0.5rem;
+    align-items: center;
+    padding: 1.25rem 0;
+    gap: 1rem;
+  }
+
+  .home-nav {
+  position: fixed;
+  }
+
+  .nav-links.open {
+    display: flex;
   }
 
   .nav-links a {
-    margin: 0 0.6rem;
-    font-size: 0.85rem;
+    margin-left: 0;
+    font-size: 1.05rem;
   }
 
+  /* Split panels stack 50/50 height on mobile */
   .split-container {
     flex-direction: column;
-    height: auto;
-    min-height: 100vh;
-    padding-top: 5.5rem;
+    height: 100vh;
+    padding-top: 0px;
   }
 
   .split-panel {
-    min-height: 45vh;
-    justify-content: center;
-    padding: 2rem 1.5rem;
+    flex: 1;
+    min-height: 0;
+    padding: 1.25rem;
+    justify-content: space-between;
   }
 
+    /* Pushes the TOP panel's text down below the 64px navbar without moving the photo */
+  .split-panel:first-child {
+    justify-content: flex-start;
+    padding-top: 108px;
+  }
+
+  /* Keeps the BOTTOM panel's text cleanly at the bottom below the center profile card */
+  .split-panel:last-child {
+    justify-content: flex-end;
+    padding-bottom: 2rem;
+  }
+
+  /* Keep profile card locked right in the center seam between top & bottom photos */
   .center-profile-card {
-    position: relative;
-    top: auto;
-    left: auto;
-    transform: none;
-    margin: 1.5rem auto;
-    order: -1;
+    position: fixed;
+    top: calc(55%);
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 0.9rem 1.25rem;
+    margin: 0;
+  }
+
+  .center-avatar {
+    width: 110px;
+    height: 110px;
+    margin-bottom: 0.4rem;
+  }
+
+  .center-profile-card h1 {
+    font-size: 1.15rem;
+  }
+
+  .center-profile-card p {
+    font-size: 0.78rem;
   }
 }
 
