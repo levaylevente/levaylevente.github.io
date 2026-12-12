@@ -231,9 +231,9 @@ body.academics-bg {
 }
 
 .container {
-  max-width: 960px;
+  max-width: 1080px;
   margin: 3rem auto;
-  padding: 3rem 2rem 28vh 2rem;
+  padding: 1rem 2rem 28vh 2rem;
 }
 
 .page-header {

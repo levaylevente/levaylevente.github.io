@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     {
       // Focuses a narrow band across the middle of the screen (-32% top, -32% bottom)
-      rootMargin: "-45% 0px -45% 0px",
+      rootMargin: "-41% 0px -41% 0px",
       threshold: 0.1
     }
   );
