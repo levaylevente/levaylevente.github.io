@@ -247,6 +247,7 @@ body.academics-bg {
 /* Update your existing .card rule to include smooth transitions and subtle resting dim */
 .card {
   background: var(--bg-card);
+  min-height: 340px;
   border-radius: 16px;
   margin-bottom: 2rem;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
@@ -280,15 +281,15 @@ body.academics-bg {
 }
 
 .card-img {
-  width: 42%;                /* How wide the photo is inside the card */
-  aspect-ratio: 4 / 3;       /* Forces every photo to the exact same size ratio */
-  max-height: 260px;         /* Keeps tall cards from stretching the image */
+  width: 42%;                /* How wide the photo is inside the card */       /* Forces every photo to the exact same size ratio */         /* Keeps tall cards from stretching the image */
+  aspect-ratio: 4 / 3;        /* Forces every photo to the exact same size ratio */
   object-fit: cover;         /* Crops excess cleanly without squishing */
   margin: 1.5rem;              /* Gap between photo and card border */
   border-radius: 16px;       /* Matches your card's rounded corners */
   align-self: center;        /* Centers the photo vertically if text is taller */
   display: block;
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+  flex-shrink: 0;              /* Prevents the image from shrinking on smaller screens */
 }
 
 .card h2 {
@@ -313,6 +314,31 @@ body.academics-bg {
 /* ACADEMICS: Starts with Photo on LEFT (odd), flips to RIGHT (even) */
 .chem-theme .card:nth-of-type(odd) {
   flex-direction: row-reverse;
+}
+
+/* Wrapper for card images that include a photo credit */
+.card-media {
+  width: 42%;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 1.5rem;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-media .card-img {
+  width: 100%;
+  margin: 0;
+}
+
+.photo-credit {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-align: right;
+  margin-top: 0.35rem;
+  padding-right: 0.25rem;
 }
 
 /* --- PROJECTS PAGE (projects.html) --- */
@@ -485,7 +511,7 @@ body.projects-bg {
 }
 
 /* --- MOBILE RESPONSIVENESS --- */
-@media (max-width: 900px) {
+@media (max-width: 768px) {
     .card,
   .sailing-theme .card:nth-of-type(even),
   .chem-theme .card:nth-of-type(odd) {
@@ -497,6 +523,12 @@ body.projects-bg {
 
   .card-img {
     min-height: 200px;
+    width: calc(100% - 2rem);
+  }
+
+  .card-media {
+    width: calc(100% - 2rem);
+    margin: 1rem 1rem 0 1rem;
   }
 
   .navbar {
