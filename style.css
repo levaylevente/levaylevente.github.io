@@ -5,6 +5,7 @@
   --text-main: #0A192F;
   --text-bright: #DEDE54;
   --text-light: #F8FAFC;
+  --projects: rgba(13, 148, 136)
 }
 
 * {
@@ -56,7 +57,7 @@ body {
 /* Desktop: Aligns .nav-links cleanly on the right side of the 70px navbar */
 .nav-links {
   position: fixed;
-  top: 0;
+  top: 0.25rem;                     /* 12px from the top of the navbar */
   right: 2rem;
   height: 70px;                  /* Matches your .navbar height */
   display: flex;
@@ -213,7 +214,7 @@ body {
 /* Full-screen background for Athletics page */
 body.athletics-bg {
   background-color: var(--bg-dark);
-  background-image: linear-gradient(rgba(10, 25, 47, 0.72), rgba(10, 25, 47, 0.72)), url('images/sailing/F6CDC185-72E4-424B-A585-3619C761A4B9.JPG');
+  background-image: linear-gradient(rgba(10, 25, 47, 0.72), rgba(10, 25, 47, 0.72)), url('images/athletics/Background.JPG');
   background-size: cover;
   background-position: center 75%;
   background-attachment: fixed;
@@ -223,7 +224,7 @@ body.athletics-bg {
 /* Full-screen background for Athletics page */
 body.academics-bg {
   background-color: var(--bg-dark);
-  background-image: linear-gradient(rgba(10, 25, 47, 0.72), rgba(10, 25, 47, 0.72)), url('images/academics/news-ap-chem-ruiz-pouring.jpg');
+  background-image: linear-gradient(rgba(10, 25, 47, 0.72), rgba(10, 25, 47, 0.72)), url('images/academics/Background.JPG');
   background-size: cover;
   background-position: center 75%;
   background-attachment: fixed;
@@ -295,9 +296,6 @@ body.academics-bg {
   font-size: 1.35rem;
 }
 
-.sailing-theme h2 { color: var(--accent-sailing); }
-.chem-theme h2 { color: var(--accent-chem); }
-
 .card ul {
   margin-left: 1.25rem;
   margin-top: 0.5rem;
@@ -317,11 +315,68 @@ body.academics-bg {
   flex-direction: row-reverse;
 }
 
+/* --- PROJECTS PAGE (projects.html) --- */
+body.projects-bg {
+  background-color: var(--bg-dark);
+  /* Optional: add a subtle dark lab/engineering background photo here later, or keep clean dark gradient */
+  background: linear-gradient(0deg, var(--bg-bright) -35%, var(--bg-dark) 85%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+.projects-bg .page-header {
+  color: var(--text-light);
+}
+
+.projects-theme h2 {
+  color: var(--text-light);
+}
+
+/* Alternating card sides (starts with photo on RIGHT, flips every second card) */
+.projects-theme .card:has(.card-img):nth-of-type(even) {
+  flex-direction: row-reverse;
+}
+
+/* Category & Status Pills above Project Title */
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.project-tag,
+.project-status {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  letter-spacing: 0.3px;
+}
+
+.project-tag {
+  background-color: rgba(13, 148, 136, 0.15);
+  color: rgba(13, 148, 136);
+  border: 1px solid rgb(13, 148, 136);
+}
+
+.status-done {
+  background-color: rgba(222, 222, 84, .15);
+  color: var(--text-bright);
+  border: 1px solid var(--text-bright);
+}
+
+.status-progress {
+  background-color: rgba(225, 29, 72, 0.15); /* Tailwind Red-600 */
+  color: rgb(225, 29, 72);
+  border: 1px solid #E11D48;
+}
+
 /* --- LINKTREE-STYLE HUB (links.html) --- */
 .links-page {
   min-height: 100vh;
   background-color: var(--bg-dark);
-  background: linear-gradient(135deg, var(--bg-bright) -35%, var(--bg-dark));
+  background: linear-gradient(0deg, var(--bg-bright) -35%, var(--bg-dark));
   color: var(--text-light);
   display: flex;
   justify-content: center;
@@ -434,6 +489,9 @@ body.academics-bg {
     .card,
   .sailing-theme .card:nth-of-type(even),
   .chem-theme .card:nth-of-type(odd) {
+    flex-direction: column-reverse;
+  }
+  .projects-theme .card:has(.card-img):nth-of-type(even) {
     flex-direction: column-reverse;
   }
 
